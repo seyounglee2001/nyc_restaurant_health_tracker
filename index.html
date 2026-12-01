@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Restaurant Inspections Over Time</title>
+<meta name="description" content="Interactive map of NYC restaurant inspection scores and grades by neighborhood, 2022 onward.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+body{margin:0;background:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#222}
+main{max-width:1160px;margin:0 auto;padding:16px}
+#status{padding:60px 26px;color:#767676;font-size:15px}
+footer{max-width:1120px;margin:0 auto;padding:4px 42px 40px;color:#767676;font-size:12px;line-height:1.6}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<div id="status">Loading restaurant inspection data... this can take a few seconds.</div>
+<div id="app"></div>
+</main>
+<footer>
+Data: NYC Department of Health and Mental Hygiene, <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j" target="_blank" rel="noopener">Restaurant Inspection Results</a>, and NYC Department of City Planning, <a href="https://data.cityofnewyork.us/d/9nt8-h7nd" target="_blank" rel="noopener">2020 Neighborhood Tabulation Areas</a>, via NYC Open Data. Built with D3.js.
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="app.js"></script>
+</body>
+</html>
