@@ -2,6 +2,8 @@
 
 An interactive D3.js dashboard of NYC restaurant inspection scores and letter grades by neighborhood, 2022 onward.
 
+**[View the live dashboard](https://seyounglee2001.github.io/nyc_restaurant_health_tracker/)**
+
 - Neighborhoods are colored by average initial inspection score (lower is better).
 - Each dot is a restaurant, colored by its letter grade at that point in time.
 - Filter by borough, cuisine, and independent vs. chain restaurants; press Play to animate quarter by quarter.
