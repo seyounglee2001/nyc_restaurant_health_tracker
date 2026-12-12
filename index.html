@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC Restaurant Health Tracker</title>
-<meta name="description" content="How clean is New York's food? NYC restaurant inspection scores by neighborhood, a cartogram of restaurants and scores, and a breadth-first-search route finder for the nearest clean restaurant.">
+<meta name="description" content="NYC restaurant health inspection scores by neighborhood, over time, plus a breadth-first-search finder for the nearest restaurant that meets your standards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -14,55 +14,67 @@
 <div id="status">Loading restaurant inspection data… this can take a few seconds.</div>
 
 <main id="dash">
-  <!-- 0. Masthead: title line + the four headline numbers on a rule -->
-  <header class="masthead">
-    <div class="kicker">NYC Restaurant Health Tracker <span id="asof"></span></div>
-    <div class="stats" id="stats"></div>
+  <header class="top">
+    <div>
+      <h1>NYC Restaurant Health Tracker</h1>
+      <div class="asof" id="asof">NYC Department of Health restaurant inspections</div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="map" class="on">Neighborhood map</button>
+      <button role="tab" data-tab="route">Nearest restaurant (BFS)</button>
+    </nav>
   </header>
 
-  <!-- 1. Cartogram: left column = title, summary, legend, filters; right = map -->
-  <section class="panel" id="overview">
-    <aside class="side">
-      <div class="eyebrow">01 · Neighborhoods</div>
-      <h1>How clean is New York's food?</h1>
-      <p class="lede" id="lede"></p>
-      <div class="block"><div class="label">How to read it</div><svg id="legend"></svg></div>
-      <div class="block" id="carto-filters"></div>
-      <div class="block" id="carto-detail"></div>
-    </aside>
-    <figure class="figure">
-      <div class="fig-head"><span class="label">Restaurants and average first-visit score, by neighborhood</span><span class="small num" id="carto-count"></span></div>
-      <div id="cartogram"></div>
-      <figcaption class="note">Each circle is a 2020 Neighborhood Tabulation Area, placed near its true location and nudged so circles don't overlap. Scores are from initial cycle inspections since 2022; lower is better (0–13 = A, 14–27 = B, 28+ = C). "Cleanest" and "most violations" tags need at least 30 inspections and skip parks and airports. Closures are restaurants that needed a DOHMH reopening inspection.</figcaption>
-    </figure>
+  <!-- Tab 1: neighborhood map -->
+  <section class="tab" id="tab-map">
+    <div class="filters" id="filters"></div>
+    <div class="stats" id="stats"></div>
+    <div class="grid">
+      <div class="card mapcard">
+        <div class="row" style="justify-content:space-between;padding:6px 10px 8px">
+          <span class="label">Restaurants and average first-visit score by neighborhood</span>
+          <span class="small" id="map-count"></span>
+        </div>
+        <div id="map"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div>
+        <div class="card trend">
+          <div class="label">Trend</div>
+          <h3>Average first-visit score by quarter</h3>
+          <div class="key" id="t-key"></div>
+          <svg id="trend"></svg>
+          <div class="small">Lower is better. Hover for values; click a quarter to show it on the map.</div>
+        </div>
+        <div class="card" id="list-card"></div>
+      </div>
+    </div>
+    <p class="note">Circles are 2020 Neighborhood Tabulation Areas, placed at each neighborhood's center and nudged apart so they don't overlap. Neighborhoods and circles are colored blue (cleaner) to red (more violations) by average score on first (initial cycle) inspections compared with the average for the period; lower scores are better (0–13 = A, 14–27 = B, 28+ = C). Circle size = restaurants inspected in the period. Dots are restaurants, colored by the letter grade they held at the end of the period. Best and worst neighborhoods need enough first visits (30 for all years, 20 for 12 months, 10 for a quarter) and skip parks and airports. Closures are restaurants that needed a DOHMH reopening inspection. Chains are names with 5 or more NYC locations.</p>
   </section>
 
-  <!-- 2. Route finder: breadth-first search on the street network -->
-  <section class="panel" id="route">
-    <aside class="side" id="route-side"></aside>
-    <figure class="figure">
-      <div class="fig-head"><span class="label">Breadth-first search on the street network</span><span class="small">Branches = BFS tree · gray clouds = rings searched · double line = route</span></div>
-      <div id="route-map"></div>
-    </figure>
-  </section>
-
-  <!-- 3. Existing timeline (app.js) -->
-  <section class="wide" id="timeline">
-    <div class="eyebrow">03 · Over time</div>
-    <div id="app"></div>
+  <!-- Tab 2: BFS route finder -->
+  <section class="tab" id="tab-route" hidden>
+    <div class="route-grid">
+      <div class="card route-side" id="route-side"></div>
+      <div class="card mapcard">
+        <div class="row" style="justify-content:space-between;padding:6px 10px 8px">
+          <span class="label">Breadth-first search on the street network</span>
+          <span class="small">Thin lines = BFS tree · gray clouds = rings searched · double line = route</span>
+        </div>
+        <div id="route-map"></div>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-Data: NYC Department of Health and Mental Hygiene, <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j" target="_blank" rel="noopener">Restaurant Inspection Results</a>; NYC Department of City Planning, <a href="https://data.cityofnewyork.us/d/9nt8-h7nd" target="_blank" rel="noopener">2020 Neighborhood Tabulation Areas</a>, via NYC Open Data; streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Chains are names with 5 or more NYC locations. Built with D3.js.
+Data: NYC Department of Health and Mental Hygiene, <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j" target="_blank" rel="noopener">Restaurant Inspection Results</a>; NYC Department of City Planning, <a href="https://data.cityofnewyork.us/d/9nt8-h7nd" target="_blank" rel="noopener">2020 Neighborhood Tabulation Areas</a>, via NYC Open Data; streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Built with D3.js.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/data.js"></script>
-<script src="js/summary.js"></script>
-<script src="js/cartogram.js"></script>
+<script src="js/dashboard.js"></script>
 <script src="js/route.js"></script>
 <script src="js/main.js"></script>
-<script src="app.js"></script>
 </body>
 </html>

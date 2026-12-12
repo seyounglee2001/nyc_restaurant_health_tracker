@@ -4,31 +4,35 @@ An interactive D3.js dashboard of NYC restaurant health inspections, 2022 onward
 
 **[View the live dashboard](https://seyounglee2001.github.io/nyc_restaurant_health_tracker/)**
 
-1. **Headline numbers**: total inspections, average first-visit score, and the best and worst neighborhoods.
-2. **Neighborhood cartogram**: one circle per neighborhood. Size = number of restaurants, color = average first-visit inspection score (teal = cleaner, red = more violations). Double rings mark the top 20% for share of A grades, hatching marks closure rates well above the city's, and clicking a circle selects it. Filter by borough, chain vs. independent, and cuisine.
-3. **Route finder**: pick a starting point and the dashboard downloads the street network around it from OpenStreetMap, then animates **breadth-first search** outward one block at a time until it reaches a restaurant that matches your cuisine, grade and chain filters. Optionally compare BFS with the shortest walk (Dijkstra).
-4. **Over time**: neighborhoods colored by average score, quarter by quarter, with a play button.
+**Tab 1 · Neighborhood map**
+- **Filters:** play through time quarter by quarter, choose a quarter on the slider, a borough (the map zooms to it), all / independent / chain restaurants, a cuisine, and the period: one quarter, 12 months or all years. Turn the restaurant dots and the neighborhood circles on or off, or clear all filters.
+- **Headline numbers:** inspections, average first-visit score, and the best and worst neighborhoods for the current filters and period.
+- **Map:** neighborhoods are colored blue to red by average first-visit score compared with the period's average (blue = cleaner, red = more violations; chosen to be readable with color blindness). On top, one circle per neighborhood is sized by restaurants inspected and uses the same colors. Double rings mark the top 20% for share of A grades, and hatching marks closure rates 1.5× the city's or higher. Dots show each restaurant's grade at the end of the period. The circles and dots can each be turned off.
+- **Trend:** average first-visit score by quarter for the city (or borough), plus the selected neighborhood. Click a quarter to show it on the map.
+- **Inspections:** click a neighborhood to list every first-visit inspection, worst or best first. Click a row to mark that restaurant on the map.
+
+**Tab 2 · Nearest restaurant (BFS)**
+- Pick a starting point and the dashboard downloads the street network around it from OpenStreetMap. It then animates **breadth-first search** outward one block at a time until it reaches a restaurant matching your cuisine, grade and chain filters. Optionally compare BFS with the shortest walk (Dijkstra).
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `index.html` | Page layout |
+| `index.html` | Page layout and tabs |
 | `css/style.css` | Colors, fonts and shared styles (edit the variables at the top to restyle everything) |
-| `js/data.js` | Loads the data once; builds one record per restaurant and per neighborhood |
-| `js/summary.js` | Headline numbers and the one-sentence summary |
-| `js/cartogram.js` | The neighborhood cartogram, legend and filters |
-| `js/route.js` | The BFS route finder (street download, graph building, BFS, Dijkstra, animation) |
-| `js/main.js` | Starts everything once the data is loaded |
-| `app.js` | The "over time" timeline |
+| `js/data.js` | Loads the data once; builds each restaurant's inspection and grade history |
+| `js/dashboard.js` | Tab 1: filters, headline numbers, map, legend, trend chart, inspection list |
+| `js/route.js` | Tab 2: street download, graph building, BFS, Dijkstra, animation |
+| `js/main.js` | Starts everything and switches tabs |
 | `data/inspections.csv` | Inspection data, one row per inspection |
 | `data/neighborhoods.geojson` | NYC 2020 Neighborhood Tabulation Areas |
+| `data/boroughs.geojson` | Borough outlines (the neighborhoods merged by borough) |
 | `pipeline/refresh_inspections.py` | Rebuilds `data/inspections.csv` from NYC Open Data |
 
 ## Definitions
 
 - **Score**: DOHMH inspection points; lower is better (0–13 = A, 14–27 = B, 28+ = C). Averages use initial cycle inspections only, because re-inspections are announced and score lower.
-- **Best / worst neighborhood**: lowest / highest average initial score among residential neighborhoods with at least 30 initial inspections.
+- **Best / worst neighborhood**: lowest / highest average initial score among residential neighborhoods with enough initial inspections in the period (30 for all years, 20 for 12 months, 10 for a quarter).
 - **Chain**: a restaurant name (after removing punctuation) that appears at 5 or more NYC locations.
 - **Closure**: a restaurant that needed a DOHMH reopening inspection, meaning the Health Department closed it.
 - **BFS distance**: number of intersections crossed ("blocks"), not metres.
