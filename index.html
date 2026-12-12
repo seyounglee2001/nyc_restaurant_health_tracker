@@ -3,26 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYC Restaurant Inspections Over Time</title>
-<meta name="description" content="Interactive map of NYC restaurant inspection scores and grades by neighborhood, 2022 onward.">
+<title>NYC Restaurant Health Tracker</title>
+<meta name="description" content="How clean is New York's food? NYC restaurant inspection scores by neighborhood, a cartogram of restaurants and scores, and a breadth-first-search route finder for the nearest clean restaurant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<style>
-body{margin:0;background:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#222}
-main{max-width:1160px;margin:0 auto;padding:16px}
-#status{padding:60px 26px;color:#767676;font-size:15px}
-footer{max-width:1120px;margin:0 auto;padding:4px 42px 40px;color:#767676;font-size:12px;line-height:1.6}
-footer a{color:inherit}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main>
-<div id="status">Loading restaurant inspection data... this can take a few seconds.</div>
-<div id="app"></div>
+<div id="status">Loading restaurant inspection data… this can take a few seconds.</div>
+
+<main id="dash">
+  <!-- 0. Masthead: title line + the four headline numbers on a rule -->
+  <header class="masthead">
+    <div class="kicker">NYC Restaurant Health Tracker <span id="asof"></span></div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <!-- 1. Cartogram: left column = title, summary, legend, filters; right = map -->
+  <section class="panel" id="overview">
+    <aside class="side">
+      <div class="eyebrow">01 · Neighborhoods</div>
+      <h1>How clean is New York's food?</h1>
+      <p class="lede" id="lede"></p>
+      <div class="block"><div class="label">How to read it</div><svg id="legend"></svg></div>
+      <div class="block" id="carto-filters"></div>
+      <div class="block" id="carto-detail"></div>
+    </aside>
+    <figure class="figure">
+      <div class="fig-head"><span class="label">Restaurants and average first-visit score, by neighborhood</span><span class="small num" id="carto-count"></span></div>
+      <div id="cartogram"></div>
+      <figcaption class="note">Each circle is a 2020 Neighborhood Tabulation Area, placed near its true location and nudged so circles don't overlap. Scores are from initial cycle inspections since 2022; lower is better (0–13 = A, 14–27 = B, 28+ = C). "Cleanest" and "most violations" tags need at least 30 inspections and skip parks and airports. Closures are restaurants that needed a DOHMH reopening inspection.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. Route finder: breadth-first search on the street network -->
+  <section class="panel" id="route">
+    <aside class="side" id="route-side"></aside>
+    <figure class="figure">
+      <div class="fig-head"><span class="label">Breadth-first search on the street network</span><span class="small">Branches = BFS tree · gray clouds = rings searched · double line = route</span></div>
+      <div id="route-map"></div>
+    </figure>
+  </section>
+
+  <!-- 3. Existing timeline (app.js) -->
+  <section class="wide" id="timeline">
+    <div class="eyebrow">03 · Over time</div>
+    <div id="app"></div>
+  </section>
 </main>
+
 <footer>
-Data: NYC Department of Health and Mental Hygiene, <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j" target="_blank" rel="noopener">Restaurant Inspection Results</a>, and NYC Department of City Planning, <a href="https://data.cityofnewyork.us/d/9nt8-h7nd" target="_blank" rel="noopener">2020 Neighborhood Tabulation Areas</a>, via NYC Open Data. Built with D3.js.
+Data: NYC Department of Health and Mental Hygiene, <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j" target="_blank" rel="noopener">Restaurant Inspection Results</a>; NYC Department of City Planning, <a href="https://data.cityofnewyork.us/d/9nt8-h7nd" target="_blank" rel="noopener">2020 Neighborhood Tabulation Areas</a>, via NYC Open Data; streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Chains are names with 5 or more NYC locations. Built with D3.js.
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="js/data.js"></script>
+<script src="js/summary.js"></script>
+<script src="js/cartogram.js"></script>
+<script src="js/route.js"></script>
+<script src="js/main.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -5,10 +5,11 @@ const app = document.getElementById("app");
 const status = document.getElementById("status");
 let raw, neighborhoods;
 try {
-[raw, neighborhoods] = await Promise.all([
+// Reuse the files js/data.js already downloaded (falls back to loading them if data.js isn't on the page)
+[raw, neighborhoods] = await (window.NYC_FILES || Promise.all([
 d3.csv("data/inspections.csv", d3.autoType),
 d3.json("data/neighborhoods.geojson")
-]);
+]));
 } catch (err) {
 status.innerHTML = "Could not load the data files. Check that <b>data/inspections.csv</b> and <b>data/neighborhoods.geojson</b> are in the repository.<br><small>" + String(err) + "</small>";
 return;
@@ -19,7 +20,8 @@ const display = el => { status.remove(); app.replaceChildren(el); };
 
 display((() => {
 // Green/coral from your reference image, on white
-const C = {bg: "#ffffff", card: "#ffffff", ink: "#222222", muted: "#767676", line: "#ebebeb", soft: "#f4f4f4", green: "#78a13d", coral: "#e5815c", amber: "#efb34a", mid: "#e9e9e6", empty: "#f2f2f2", pending: "#9b9b9b"};
+// Palette matches css/style.css (teal = clean, amber = B, red = more violations, on cream paper)
+const C = {bg: "#F4EFE6", card: "#FBF8F2", ink: "#1A1A1A", muted: "#8A847C", line: "#D8D2C8", soft: "#EDE7DC", green: "#2F7F86", coral: "#D2473C", amber: "#E8A33D", mid: "#EFE6D2", empty: "#E6E0D5", pending: "#A8A39C"};
 const GRADE_COLOR = {A: C.green, B: C.amber, C: C.coral, Z: C.pending, P: C.pending};
 const START_YEAR = 2022;  // timeline starts here
 const DUR = 1000, STEP_MS = 1500; // animation: color fade length and time per quarter (ms)
