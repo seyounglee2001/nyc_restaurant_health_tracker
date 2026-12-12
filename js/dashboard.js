@@ -188,10 +188,6 @@ window.Dashboard = function (M) {
     const avg = current.total.avg ?? 17.5;
     const devs = [...current.hood.values()].filter(s => s.initN >= MIN_COLOR[state.win] && s.avg != null).map(s => Math.abs(s.avg - avg)).sort(d3.ascending);
     color = UI.scoreColor(avg, Math.max(1, d3.quantile(devs, .95) || 1));
-    shapes.transition("fill").duration(state.playing ? 700 : 500).attr("fill", h => {
-      const s = current.hood.get(h.id);
-      return s && s.initN >= MIN_COLOR[state.win] ? color(s.avg) : (h.residential ? C.base : C.base_2);
-    });
     drawStats(); drawMap(); drawDots(); drawLegend(); drawTrend(); drawList();
   }
 
@@ -362,7 +358,7 @@ window.Dashboard = function (M) {
       `Double ring: top 20% for share of A grades${isFinite(state.aCut) && state.aCut < .995 ? ` (≥${pct(state.aCut)})` : ""}`);
     sym(g => { g.append("circle").attr("r", 8).attr("fill", color(color.avg + color.spread / 2)).attr("stroke", C.ink).attr("stroke-width", .5); g.append("circle").attr("r", 8).attr("fill", "url(#hatch-l)"); },
       `Hatched: closures ≥1.5× the city rate`);
-    sym(g => g.append("circle").attr("r", 7).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", .5), "Hollow circle / white area: too few first visits");
+    sym(g => g.append("circle").attr("r", 7).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", .5), "Hollow circle: too few first visits to color");
     // legend needs its own copy of the hatch pattern
     L.select("svg").select("defs").append("pattern").attr("id", "hatch-l").attr("patternUnits", "userSpaceOnUse").attr("width", 4.5).attr("height", 4.5).attr("patternTransform", "rotate(45)")
       .append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 4.5).attr("stroke", C.bad).attr("stroke-width", 1.4);

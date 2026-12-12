@@ -13,8 +13,8 @@
   --hair: #E4E4E4;
 
   /* map only */
-  --base: #FFFFFF;       /* neighborhoods without enough inspections */
-  --base-2: #FAFAFA;     /* parks, airports, cemeteries */
+  --base: #F2F2F2;       /* land: neighborhoods are left uncolored */
+  --base-2: #F8F8F8;     /* parks, airports, cemeteries */
   --nta-line: #000000;   /* neighborhood borders (very thin) */
   --boro-line: #000000;  /* borough outlines / shoreline */
   --street: #8C8C8C;     /* street network */
