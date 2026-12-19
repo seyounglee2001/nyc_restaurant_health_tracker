@@ -1,0 +1,158 @@
+[
+  {
+    "title": "Who earns an A\non the first visit?",
+    "sub": "NYC restaurant inspections at large\nchains and independents",
+    "art": "storefronts.png",
+    "alt": "Two illustrated New York cafés with identical A grades in their windows.",
+    "speaker": "Chengshun Tan",
+    "time": "0:00–0:30",
+    "topic": "Two A’s in the window",
+    "talk": [
+      "Both cafés have an A in the window. One might have earned it on the first inspection. The other might have fixed problems before a second visit. As a diner, you can’t tell which. Does a big chain have a better chance of hitting the A range the first time? And what do inspectors find when they visit?"
+    ],
+    "sources": [
+      "Group 5, Does a Brand Buy Cleanliness?, project proposal, pp. 1–2.",
+      "NYC Health, Letter Grading for Restaurants. https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page",
+      "OpenAI ImageGen created this illustration of fictional storefronts."
+    ],
+    "team": "Chengshun Tan, Mingshen Liu and Seyoung Lee",
+    "tag": "STAT GR5702    /    Group 5"
+  },
+  {
+    "title": "Large chains reached the A range more often",
+    "sub": "We compare the first visit of each routine inspection cycle using NYC’s A range of 0 to 13 points",
+    "art": "02_scores",
+    "alt": "Cumulative shares at 13 inspection points were 78.3% for chains and 56.3% for independents.",
+    "line": "We grouped locations by restaurant name and left out names with 2 to 19 NYC locations.",
+    "speaker": "Chengshun Tan",
+    "time": "0:30–1:20",
+    "topic": "Read the cutoff",
+    "talk": [
+      "We used NYC Health’s inspection records from 2023 through November 2026. Each row usually describes a violation. We combined rows so each first visit counts once. A restaurant can appear in several cycles.",
+      "Blue means at least twenty locations sharing a name. Orange means just one. Each step counts the share of visits scoring that many points or fewer. Lower scores are better.",
+      "Follow the dashed line up from thirteen. About 78 percent of chain visits reached the A range, compared with 56 percent for independents. That’s a 22 percentage point lead. But are we comparing the same kinds of restaurants?"
+    ],
+    "sources": [
+      "NYC Health, Restaurant Inspection Results, November 20, 2026 snapshot. https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j",
+      "5,441 / 6,948 versus 16,656 / 29,559. The denominators include scores above 50. A shared name is a proxy for ownership.",
+      "EDAV 04, p. 20 and 16, pp. 29–34. Run Rscript graphs/02_scores.R in supporting_work. The graph links to its script."
+    ],
+    "rates": [
+      [
+        "● Large chains",
+        "20+ NYC locations",
+        "78.3%",
+        "5,441 of 6,948 in the A range"
+      ],
+      [
+        "◆ Independents",
+        "1 NYC location",
+        "56.3%",
+        "16,656 of 29,559 in the A range"
+      ]
+    ],
+    "href": "https://github.com/seyounglee2001/nyc_restaurant_health_tracker/blob/main/presentation/supporting_work/graphs/02_scores.R",
+    "footer": "NYC Health, Restaurant Inspection Results, Jan 2023 to Nov 2026."
+  },
+  {
+    "title": "Chains still led within cuisines and neighborhoods",
+    "sub": "Both groups appeared in 678 cuisine and neighborhood combinations covering 14,525 visits (39.8%)",
+    "art": "03_neighborhoods",
+    "alt": "The map shows the number of cuisines with both groups in each of 195 areas. The citywide A-range gap falls from 22.0 to 18.2 and then 15.8 percentage points.",
+    "line": "After matching, 77.3% of chain visits and 61.4% of independent visits reached the A range.",
+    "speaker": "Mingshen Liu",
+    "time": "1:20–2:30",
+    "topic": "Compare coffee shops in the same neighborhood",
+    "talk": [
+      "Look at Midtown and Midtown South. Here we could compare chains and independents in 23 cuisines. In gray areas we couldn’t make a single comparison. Across the city, just four in ten visits had a counterpart. Keeping those visits alone brings the gap down to 18 points.",
+      "For coffee and tea in that Midtown area, we had 124 chain visits and 96 independent visits. We used all of them to calculate each rate. Then we gave both rates the smaller count, 96, as their weight. That limits the influence of comparisons where one side has very few visits.",
+      "The lead is about 16 percentage points. When we resampled businesses, the middle 95 percent of gaps ran from about 10 to 20 points. Does that advantage hold for every cuisine?"
+    ],
+    "sources": [
+      "NYC Health, November 20 snapshot. NYC Department of City Planning, 2010 Neighborhood Tabulation Areas. https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/NYC_Neighborhood_Tabulation_Areas_2010/FeatureServer/0",
+      "Before weighting, 3,110 / 4,004 vs. 6,260 / 10,521. MN17 coffee and tea has 110 / 124 vs. 76 / 96. Weight 96 of 2,729. Subtract before rounding.",
+      "EDAV 19 Spatial Data, pp. 11–17 and 20, pp. 16–27. Run Rscript graphs/03_neighborhoods.R. The map counts distinct cuisines with both groups.",
+      "Resampling by chain name and independent location 2,000 times gave a middle 95% range of 9.6 to 20.3 percentage points. See sensitivity.py."
+    ],
+    "href": "https://github.com/seyounglee2001/nyc_restaurant_health_tracker/blob/main/presentation/supporting_work/graphs/03_neighborhoods.R",
+    "footer": "NYC Health, Restaurant Inspection Results, Jan 2023 to Nov 2026. NYC Planning, 2010 neighborhoods. We resampled brands and sites 2,000 times."
+  },
+  {
+    "title": "Chains led in 10 of 12 cuisines but trailed at bakeries",
+    "sub": "Paris Baguette accounted for 64 of the 84 chain visits in the bakery and dessert comparison",
+    "art": "04_cuisines",
+    "alt": "The bars compare A-range shares. Tiles compare shares free of each citation. Bakery chains trailed by 17.4 percentage points for A-range scores and by 26.1 points for visits without temperature citations.",
+    "line": "Gaps are in percentage points, chains minus independents. Blue favors chains and orange favors independents.",
+    "speaker": "Mingshen Liu",
+    "time": "2:30–3:25",
+    "topic": "Compare pizza with bakeries",
+    "talk": [
+      "Start with pizza. The blue bar shows that chains led by 22 percentage points. In the grid, blue means a higher share of visits without that citation. Look at the deep blue tile for temperature. Chain pizzerias were much less likely to get that citation.",
+      "At the bottom, the colors flip. The bakery chains trailed by 17 points in A-range scores and had more temperature citations. Paris Baguette supplied most of the chain visits in that row, so we shouldn’t generalize to every bakery.",
+      "Across all cuisines, chains had more facility citations but fewer temperature citations. Temperature showed the biggest gap. How closely does it track the score?"
+    ],
+    "sources": [
+      "NYC Health, 678 matched cells. The 12 largest cuisine weights total 2,513 of 2,729. The first row includes all 29 cuisines. In each tile, subtract the independent share free of that citation from the chain share free of it.",
+      "EDAV 07, pp. 33–39 and 16, pp. 4–6. Run Rscript graphs/04_cuisines.R. See cuisine_rates.csv and brands_by_cuisine.csv. Brand counts are unweighted."
+    ],
+    "href": "https://github.com/seyounglee2001/nyc_restaurant_health_tracker/blob/main/presentation/supporting_work/graphs/04_cuisines.R",
+    "footer": "NYC Health, Jan 2023 to Nov 2026. The 12 cuisines with the most overlap carry 92% of the weight. The first row includes all 29 matched cuisines."
+  },
+  {
+    "title": "Temperature citations were rarer at chains",
+    "sub": "In both groups, the A-range share was 37 to 39 percentage points lower with a food temperature citation",
+    "art": "05_temperature",
+    "alt": "Temperature citations occurred on 24.9% of chain and 39.1% of independent visits after weighting. Among cited visits, 49.3% and 37.7% scored in the A range. Without citations, 86.5% and 76.7% did.",
+    "line": "Even among visits without a temperature citation, chains led by 9.8 percentage points.",
+    "speaker": "Seyoung Lee",
+    "time": "3:25–4:30",
+    "topic": "Read the mosaic and return to the cafés",
+    "talk": [
+      "A temperature citation can mean that a restaurant kept hot food too cool. Compare the widths of the two cited columns. Inspectors flagged about a quarter of chain visits and nearly two in five independent visits.",
+      "Now compare the dark sections. With a citation, 49 percent at chains and 38 percent at independents reached the A range. Without a citation, those numbers jump to 86 and 77 percent. Chains still lead by almost ten points.",
+      "Several violations can occur together, and we only see the total score. We can’t assign points to temperature or say that chain ownership caused the gap. Back at those cafés, I’d use the chain average as a clue and check each location’s inspection record."
+    ],
+    "sources": [
+      "NYC Health, 14,525 matched visits. Use the same weights as slide 3. The joint shares of A and a temperature citation are 12.26% and 14.71%. Divide by each group’s citation share for the two cited heights.",
+      "EDAV 12, pp. 29–35 and 13, pp. 7–11. Run Rscript graphs/05_temperature.R. Each panel sums to 100%. Only the lower segment is in the A range.",
+      "Uncited versus cited differences are 86.493 − 49.336 and 76.691 − 37.666 percentage points. A visit can have more than one type of citation."
+    ],
+    "href": "https://github.com/seyounglee2001/nyc_restaurant_health_tracker/blob/main/presentation/supporting_work/graphs/05_temperature.R",
+    "footer": "NYC Health, Jan 2023 to Nov 2026. Column width shows the share of matched visits. The dark segment shows the A-range share in that column."
+  },
+  {
+    "title": "AI use statement",
+    "speaker": "Seyoung Lee",
+    "time": "4:30–4:40",
+    "topic": "AI use",
+    "talk": [
+      "We used Codex for the analysis and slides, Claude for review and ImageGen for the cover. We welcome your questions."
+    ],
+    "body": [
+      "We used OpenAI Codex to write the analysis code, interpret the results and create the graphs. It also drafted the slides and speaker notes.",
+      "Claude reviewed the analysis and suggested the neighborhood map, cuisine comparison and mosaic plot. OpenAI ImageGen created the cover illustration."
+    ],
+    "links": [
+      [
+        "Graph code and data",
+        "https://github.com/seyounglee2001/nyc_restaurant_health_tracker/tree/main/presentation/supporting_work"
+      ],
+      [
+        "NYC inspections",
+        "https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j"
+      ],
+      [
+        "Grading rules",
+        "https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page"
+      ],
+      [
+        "Project dashboard",
+        "https://seyounglee2001.github.io/nyc_restaurant_health_tracker/"
+      ]
+    ],
+    "line": "The dashboard uses a different export and a five-location cutoff. These slides use a 20-location cutoff.",
+    "sources": [
+      "STAT GR5702, Fall 2026 Final Project Presentation, p. 2. Supporting code, data and cleaning notes are in https://github.com/seyounglee2001/nyc_restaurant_health_tracker/tree/main/presentation/supporting_work"
+    ]
+  }
+]

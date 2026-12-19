@@ -1,268 +1,74 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Who earns an A on the first visit? NYC restaurant inspections</title>
+<title>Who earns an A on the first visit? · Group 5</title>
 <style>
-:root{--ink:#102441;--muted:#465871;--paper:#fffcf6;--blue:#174cc4;--rust:#bf4818}
-*{box-sizing:border-box}
-html,body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;background:#111a29}
-main{width:1280px}
-section{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--paper);padding:48px 64px 40px}
-h1,h2,p{margin:0}
-h1,h2{font-weight:700;letter-spacing:-.038em}
-h2{font-size:47px;line-height:1.12;white-space:nowrap}
-.sub{font-size:26px;line-height:1.3;margin-top:13px;color:var(--muted);letter-spacing:-.012em}
-#opening{padding:0}
-#opening img{position:absolute;right:0;top:0;width:646px;height:100%;object-fit:cover}
-.intro{position:absolute;left:62px;top:61px;bottom:56px;width:545px;display:flex;flex-direction:column;justify-content:space-between}
-.course{font-weight:600;letter-spacing:.035em;font-size:21px;color:var(--blue)}
-h1{font-size:75px;line-height:1.025;letter-spacing:-.053em}
-.intro .sub{margin-top:28px;color:var(--ink);font-size:30px;line-height:1.22;letter-spacing:-.016em}
-.names{font-size:22px;line-height:1.55;font-weight:500}
-footer{position:absolute;bottom:25px;left:64px;right:64px;display:flex;align-items:end;justify-content:space-between;font-size:17px;color:var(--muted)}
-footer a{color:inherit;text-decoration:none}
-footer span{font-weight:500}
-svg{display:block;width:1152px;height:450px;position:absolute;top:166px;left:64px;overflow:visible}
-svg text{font-family:inherit;font-variant-numeric:tabular-nums}
-.note{position:absolute;left:64px;bottom:72px;font-size:23px;line-height:1.33;max-width:1152px;letter-spacing:-.012em}
-.note strong{font-weight:650}
-#disclosure{background:#102441;color:var(--paper)}
-#disclosure h2{font-size:54px;margin-top:28px}
-#disclosure p{font-size:31px;line-height:1.38;max-width:1030px;letter-spacing:-.015em;margin-top:40px}
-#disclosure p+p{margin-top:25px}
-#disclosure a{color:#fff1c4;text-decoration-thickness:1.3px;text-underline-offset:6px;margin-right:36px;font-size:22px}
-.links{position:absolute;bottom:74px}
-#disclosure .archive{font-size:23px;margin-top:52px;color:#dbe6fc}
-@media screen{
-body{height:100vh;overflow:hidden}
-main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1))}
-section:not(.current){display:none}
-}
 @page{size:1280px 720px;margin:0}
-@media print{
-html,body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-section{break-after:page}section:last-child{break-after:auto}
-}
-</style>
-</head>
-<body>
-<main>
-<section id="opening" class="current">
-<img alt="Illustration of two neighboring New York cafés, each with an A in the window." src="data:image/png;base64,@@ART@@">
-<div class="intro">
-<p class="course">STAT GR5702 &nbsp; / &nbsp; Group 5</p>
-<div><h1>Who earns an A<br>on the first visit?</h1>
-<p class="sub">NYC restaurant inspections at large chains and independents</p></div>
-<p class="names">Chengshun Tan, Mingshen Liu and Seyoung Lee</p>
-</div>
-</section>
-
-<section id="citywide">
-<h2>Large chains reached the A range more often</h2>
-<p class="sub">NYC counts 0 to 13 points as an A. We use the first visit of each routine inspection cycle.</p>
-<svg viewBox="0 0 1152 450" role="img" aria-label="Cumulative share of inspections at or below each score. The two highlighted values mark the A cutoff."></svg>
-<p class="note">We count NYC locations by restaurant name, combining variants such as Dunkin’ and Dunkin’ Donuts.</p>
-</section>
-
-<section id="matched">
-<h2>Matching by cuisine and area narrowed the gap</h2>
-<p class="sub">Both groups appeared in <span id="cells"></span> cuisine and neighborhood combinations, covering <span id="sample"></span> of visits.</p>
-<svg viewBox="0 0 1152 450" role="img" aria-label="A-range rates citywide, then within shared cuisine and neighborhood groups before and after weighting."></svg>
-<p class="note">We weighted each combination by its smaller visit count so both groups had the same mix.</p>
-</section>
-
-<section id="violations">
-<h2>Food temperature showed the largest gap</h2>
-<p class="sub">Among matched visits, chains had lower citation rates in four of the five categories.</p>
-<svg viewBox="0 0 1152 450" role="img" aria-label="Matched shares of inspections with violations in five categories, with the largest absolute gap in food temperature."></svg>
-<p class="note">One visit can include several violations. NYC reports one score for the whole visit.</p>
-</section>
-
-<section id="names">
-<h2 id="brandtitle"></h2>
-<p class="sub">Each dot shows a citywide rate. Of 44 large chains, 32 had at least 50 visits and appear here.</p>
-<svg viewBox="0 0 1152 450" role="img" aria-label="All large chains with at least fifty inspections, compared with the unadjusted independent rate."></svg>
-<p class="note">A shared name can cover different owners. For a specific restaurant, check that location’s record.</p>
-</section>
-
-<section id="disclosure">
-<h2>AI use statement</h2>
-<p>We used OpenAI Codex to write the analysis code and interpret the results. It also created the graphs and drafted the slides and speaking notes.</p>
-<p>OpenAI ImageGen made the cover illustration. Claude reviewed the presentation for clarity and accuracy.</p>
-<p class="archive">The accompanying ZIP includes the code, data extract and cleaning notes for each graph.</p>
-<div class="links"><a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">NYC inspection data</a><a href="https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page">NYC grading rules</a><a href="https://seyounglee2001.github.io/nyc_restaurant_health_tracker/">Group 5 dashboard (separate data, 5+ locations)</a></div>
-</section>
-</main>
+*{box-sizing:border-box}
+body{margin:0;background:#07152b;color:#102441;font:22px/1.18 Arial,sans-serif}
+main{position:absolute;top:50%;left:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--scale,1))}
+section{display:none;position:relative;width:1280px;height:720px;background:#fffcf6}
+section.active{display:block}
+h1,h2,p,img,.figure,.rates,nav,footer{position:absolute;margin:0;left:64px;width:1152px}
+h1{top:218px;font-size:62.67px;width:565px;white-space:pre-line}
+h2{top:39px;font-size:44px}
+.sub{top:108px;font-size:23.33px;color:#435974}
+.cover img{left:641px;top:0;width:639px;height:720px;object-fit:cover}
+.cover .sub{top:415px;font-size:28px;width:565px;white-space:pre-line;color:#102441}
+.tag{top:60px;color:#174cc4;font-weight:bold;white-space:pre;font-size:21.33px;width:540px}
+.team{top:632px;font-size:20px;width:555px}
+.figure{top:165px;display:block}
+.figure img{display:block;width:100%;position:static}
+.s2 .figure{top:172px;width:744px}
+.s4 .figure{top:155px}
+.rates{left:850px;top:185px;width:365px}
+.rate{height:202px;color:#174cc4}
+.rate+.rate{color:#bc4415}
+.rate strong{font-size:28px;display:block}
+.rate span{display:block;padding-left:30px;margin:3px 0 4px;color:#435974;font-size:21.33px}
+.rate b{display:block;font-size:66.67px}
+.rate small{font-size:20.67px;color:#102441;display:block;margin-top:10px}
+.line{top:618px}
+footer{top:675px;font-style:italic;color:#435974;font-size:14.67px;display:flex;justify-content:space-between}
+footer span{max-width:1100px}
+footer b{font-weight:400;font-style:normal}
+.closing{background:#102441;color:#fffcf6}
+.closing h2{top:71px;font-size:52px}
+.closing p{width:1110px;font-size:29.33px;line-height:1.18;top:183px}
+.closing p+p{top:320px}
+.closing .line{top:495px;font-size:22px;color:#d7e4f7}
+nav{top:614px;display:grid;grid-template-columns:332px 271px 252px 295px}
+nav a{font-weight:bold;color:#ffdeab;text-underline-offset:3px}
+dialog{background:#fffcf6;color:#102441;border:0;max-height:88vh;width:min(90vw,990px);padding:24px 35px 40px;font:19px/1.5 Arial,sans-serif}
+dialog::backdrop{background:#07152bba}dialog h3{margin:0 0 20px}
+button{font:inherit;font-weight:bold;float:right;border:0;background:none;cursor:pointer;color:#174cc4}
+pre{white-space:pre-wrap;font:16px/1.45 monospace;overflow-wrap:anywhere}
+@media print{body{background:white}main{position:static;transform:none}section{display:block!important;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}section:last-child{break-after:auto}dialog{display:none}}
+</style></head><body>
+<main>@@SLIDES@@</main>
+<dialog><button onclick="this.parentElement.close()">Close</button><h3></h3><pre></pre></dialog>
 <script>
-const d=@@DATA@@;
-const all=[...document.querySelectorAll('section')];
-const [chain,ind]=d.city, paired=d.matched;
-const ink='#102441', muted='#465871', blue='#174cc4', orange='#bf4818', grid='#d5dce1', paper='#fffcf6';
-const number=n=>n.toLocaleString('en-US'), pct=n=>n.toFixed(1)+'%', sum=arr=>arr.reduce((a,b)=>a+b);
-const string=(id,s)=>document.getElementById(id).textContent=s;
-let view;
-function chart(n,suffix=''){
-  view=all[n-1].querySelector('svg');
-  let footer=document.createElement('footer');
-  footer.innerHTML='<a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">NYC Health, Restaurant Inspection Results, Jan 2023 to Nov 2026</a>'+suffix+'<span>'+n+'</span>';
-  all[n-1].append(footer);
+const pages = Array.from(document.querySelectorAll("section"));
+const notes = @@NOTES@@;
+const scripts = @@SCRIPTS@@;
+const panel = document.querySelector("dialog");
+function fit(){document.documentElement.style.setProperty("--scale",Math.min(innerWidth/1280,innerHeight/720))}
+function current(){return Math.max(0,Math.min(pages.length-1,(parseInt(location.hash.slice(1)) || 1)-1))}
+function show(){pages.forEach((s,i)=>s.classList.toggle("active",i===current()))}
+function overlay(heading,body){
+  panel.querySelector("h3").textContent=heading;
+  panel.querySelector("pre").textContent=body;
+  panel.showModal();panel.scrollTop=0;
 }
-function el(tag,atts,content){
-  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
-  for(let [k,v] of Object.entries(atts))node.setAttribute(k,v);
-  if(content!==undefined)node.textContent=content;
-  view.appendChild(node);
-  return node;
-}
-function txt(x,y,s,sz=22,color=ink,wt=400,anchor='start'){
-  return el('text',{x,y,'font-size':sz,fill:color,'font-weight':wt,'text-anchor':anchor},s)
-}
-function line(x1,y1,x2,y2,c=grid,w=1.5,dash='none'){
-  el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash})
-}
-function dot(cx,cy,r,fill,stroke=paper,sw=2){
-  return el('circle',{cx,cy,r,fill,stroke,'stroke-width':sw})
-}
-function diamond(x,y,r,c){
-  return el('polygon',{points:[[x-r,y],[x,y-r],[x+r,y],[x,y+r]].join(' '),fill:c,stroke:paper,'stroke-width':2})
-}
-function key(x,y){
-  dot(x,y-7,10,blue);txt(x+18,y,'Large chains',21,blue,600);
-  diamond(x+174,y-7,12,orange);txt(x+193,y,'Independents',21,orange,600);
-}
-// Cumulative distributions use all visits, including scores beyond the visible x range.
-chart(2);
-{
-  let x=k=>64+13.2*k,y=v=>354-v*2.84;
-  txt(0,24,'Share of visits at or below each score',23,ink,600);
-  for(let t of [0,25,50,75,100]){
-    line(x(0),y(t),x(50),y(t));txt(x(0)-14,y(t)+7,t+'%',19,muted,400,'end');
-  }
-  for(let t of [0,10,20,30,40,50])txt(x(t),385,t,20,muted,400,'middle');
-  txt(x(25),422,'Inspection score in points (lower is better)',21,muted,400,'middle');
-  line(x(13),55,x(13),354,ink,2,'6 6');
-  txt(x(13)-13,89,'A cutoff',20,ink,600,'end');txt(x(13)-13,115,'13 points',20,ink,500,'end');
-  for(let [r,c] of [[chain,blue],[ind,orange]]){
-    let path='M'+x(0)+','+y(0);
-    r.cdf.slice(0,51).forEach((p,i)=>{path+='H'+x(i)+'V'+y(p)});
-    el('path',{d:path,stroke:c,'stroke-linejoin':'round','stroke-width':4.5,fill:'none'});
-  }
-  dot(x(13),y(chain.pct),9,blue);
-  diamond(x(13),y(ind.pct),11,orange);
-  for(let [data,color,label,size,top] of [[chain,blue,'Large chains','20+ NYC locations',61],[ind,orange,'Independents','1 NYC location',254]]){
-    if(color===blue)dot(797,top-8,10,blue);else diamond(797,top-8,12,orange);
-    txt(818,top,label,27,color,700);
-    txt(818,top+29,size,21,muted);
-    txt(788,top+102,pct(data.pct),70,color,700).setAttribute('letter-spacing','-2.5');
-    txt(790,top+137,number(data.passed)+' of '+number(data.visits)+' in the A range',21,ink);
-  }
-}
-// Use the same marker for each group on both paired-dot plots.
-function pairedRow(x,y,values,label,emph=false,detail=''){
-  const [c,i]=values;
-  txt(0,y+(detail?-4:8),label,23,ink,emph?700:500);
-  if(detail)txt(0,y+24,detail,19,muted);
-  line(x(c),y,x(i),y,'#8d9db1',4);
-  dot(x(c),y,11,blue);diamond(x(i),y,13,orange);
-  for(let [val,color,offset] of [[c,blue,c>i?1:-1],[i,orange,i>c?1:-1]]){
-    el('rect',{x:x(val)+(offset<0?-89:16),y:y-15,width:73,height:30,fill:paper});
-    txt(x(val)+19*offset,y+8,pct(val),22,color,650,offset<0?'end':'start')
-  }
-  txt(1148,y+8,(c>i?'+':'−')+Math.abs(c-i).toFixed(1)+' pp',24,ink,emph?700:500,'end');
-}
-chart(3,'<em>Chain minus independent in percentage points (pp), before rounding.</em>');
-{
-  string('sample',pct(100*sum(paired.counts)/(chain.visits+ind.visits)));string('cells',number(paired.cells));
-  const x=v=>323+14.5*(v-45);
-  txt(0,31,'Share in the A range',23,ink,600);
-  key(443,31);txt(1148,31,'Chain gap',21,ink,600,'end');
-  for(let k of [50,60,70,80,90]){
-    line(x(k),69,x(k),361);txt(x(k),394,k+'%',20,muted,400,'middle')
-  }
-  pairedRow(x,114,d.city.map(r=>r.pct),'Citywide',false,number(chain.visits+ind.visits)+' visits');
-  pairedRow(x,216,paired.unweighted,'Shared combinations only',false,number(sum(paired.counts))+' visits, before weighting');
-  pairedRow(x,318,paired.rates.A,'Same mix for both groups',true,number(sum(paired.counts))+' visits, after weighting');
-}
-chart(4,'<em>Chain minus independent in percentage points (pp), before rounding.</em>');
-{
-  const x=v=>341+7.25*v;
-  txt(0,23,'Visits with a citation',23,ink,600);key(442,23);txt(1148,23,'Chain gap',21,ink,600,'end');
-  for(let k of [0,20,40,60,80]){
-    line(x(k),52,x(k),364);txt(x(k),398,k+'%',20,muted,400,'middle')
-  }
-  Object.entries(paired.rates).slice(1,6).forEach(([k,values],j)=>pairedRow(x,81+j*64,values,k,j===0));
-}
-chart(5,'<em>The 32 chains shown account for 6,613 of the 6,948 large-chain visits.</em>');
-{
-  const brands=d.brands.filter(b=>b.visits>=50).sort((a,b)=>a.pct-b.pct);
-  string('brandtitle','The A-range share varied from '+Math.round(brands[0].pct)+'% to '+Math.round(brands[brands.length-1].pct)+'%');
-  const x=v=>253+14.25*(v-40), mid=210, points=[];
-  txt(0,24,'Share of initial visits in the A range',23,ink,600);
-  for(let k=40;k<=100;k+=10){
-    line(x(k),358,x(k),365,muted);txt(x(k),394,k+'%',20,muted,400,'middle')
-  }
-  line(x(40),358,x(100),358,'#93a3b6',1.8);
-  line(x(ind.pct),90,x(ind.pct),359,orange,2.5,'6 6');
-  txt(x(ind.pct),73,'Independents  '+pct(ind.pct),22,orange,650,'middle');
-  // Only horizontal position encodes a value. Separate overlapping marks vertically.
-  for(const b of brands){
-    const cx=x(b.pct);
-    let cy=mid;
-    const orders={SHAKESHACK:[-2,-3,-4],SUBWAY:[-2,-3,-4],DUNKIN:[2,3,4]};
-    for(let offset of orders[b.name]||[0,-1,1,-2,2,-3,3,-4,4]){
-      cy=mid+offset*27;
-      if(points.every(p=>Math.hypot(cx-p.x,cy-p.y)>26))break;
-    }
-    if(b.pct<ind.pct)cy=mid+(points.length-1)*62;
-    points.push({...b,x:cx,y:cy});
-  }
-  const labels=[
-    ['CROWNFRIEDCHICKEN','Crown Fried Chicken'],
-    ['PARISBAGUETTE','Paris Baguette'],
-    ['GOLDENKRUST','Golden Krust'],
-    ['SUBWAY','Subway',732,83,'middle'],
-    ['DUNKIN','Dunkin’',839,328,'middle'],
-    ['SHAKESHACK','Shake Shack',996,83,'middle']
-  ];
-  for(let [id,name,lx,ly,anchor] of labels){
-    const p=points.find(q=>q.name===id);
-    if(!p) continue;
-    if(ly===undefined){
-      txt(p.x-23,p.y+7,name+'  '+pct(p.pct),21,ink,600,'end');
-      continue
-    }
-    let target=lx;
-    line(p.x,p.y,target,ly<p.y?ly+11:ly-26,'#647792',1.7);
-    txt(lx,ly,name+'  '+pct(p.pct),21,ink,600,anchor);
-  }
-  for(let p of points){
-    const mark=dot(p.x,p.y,12,blue,paper,2);
-    const title=document.createElementNS('http://www.w3.org/2000/svg','title');
-    title.textContent=p.name+'   '+p.passed+' / '+p.visits+'   ('+pct(p.pct)+')';
-    mark.appendChild(title)
-  }
-}
-function fit(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1280,innerHeight/720))}
-function show(n){
-  n=Math.max(0,Math.min(n,all.length-1));
-  all.forEach((s,j)=>s.classList.toggle('current',n===j));
-  history.replaceState(null,'','#'+(n+1));
-}
-let current=()=>all.findIndex(s=>s.classList.contains('current'));
-fit();show((Number(location.hash.slice(1))||1)-1);
-addEventListener('resize',fit);
-addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey)return;
-  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))show(current()+1);
-  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))show(current()-1);
-  else if(e.key==='Home')show(0);
-  else if(e.key==='End')show(all.length-1);
-  else if(e.key.toLowerCase()==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-  else return;
-  e.preventDefault()
+addEventListener("keydown",e=>{
+  if(panel.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  const i=current(),key=e.key.toLowerCase();
+  if(key==="n")return overlay("Speaking notes",notes[i]);
+  if(key==="c")return overlay("Graph code",scripts[i]||"Use C on slides 2 to 5 to read each R script.");
+  if(key==="?")return overlay("Keys","Arrows or space    Change slide\nHome and End       First and last slide\nF                  Full screen\nN                  Speaking notes\nC                  R code for the current graph\nEsc                Close a panel");
+  if(key==="f")return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  const to={arrowright:i+1," ":i+1,pagedown:i+1,arrowleft:i-1,pageup:i-1,home:0,end:pages.length-1}[key];
+  if(to!==undefined){e.preventDefault(); location.hash=1+Math.max(0,Math.min(to,pages.length-1))}
 });
-addEventListener('click',e=>{if(!e.target.closest('a')&&!getSelection().toString())show(current()+(e.clientX<innerWidth*.25?-1:1))});
-</script>
-</body></html>
+addEventListener("resize",fit);addEventListener("hashchange",show);fit();show();
+</script></body></html>

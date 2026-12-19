@@ -2,66 +2,65 @@
 <title>Group 5 rehearsal and questions</title>
 <style>
 @page{size:letter;margin:0}
-*{box-sizing:border-box}body{margin:0;background:#ebeff4;font:10.5pt/1.28 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12243f}
+*{box-sizing:border-box}body{margin:0;background:#ebeff4;font:10.4pt/1.24 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12243f}
 article{position:relative;margin:0 auto;padding:30pt 38pt 34pt;width:8.5in;height:11in;break-after:page;background:white}
 article:last-child{break-after:auto}
 .head,footer{font-size:10.4pt;color:#455a73;display:flex;justify-content:space-between}
-h1{font-size:25pt;letter-spacing:-.7pt;margin:8pt 0 2pt}h2{font-size:12pt;line-height:1.2;margin:10pt 0 3pt;color:#1345ad}p{margin:0 0 5pt}p.tip{color:#475a72;margin-bottom:10pt}
+h1{font-size:25pt;letter-spacing:-.7pt;margin:8pt 0 2pt}h2{font-size:12pt;line-height:1.2;margin:8pt 0 3pt;color:#1345ad}p{margin:0 0 3pt}p.tip{color:#475a72;margin-bottom:10pt}
 footer{position:absolute;left:38pt;right:38pt;bottom:20pt}a{color:inherit}b{font-weight:650}
-.q h2{margin-top:8pt}.q p{margin-bottom:3pt}strong{font-weight:650}
+.q{font-size:10.25pt;line-height:1.24}.q h2{margin-top:7pt;font-size:11.5pt}.q p{margin-bottom:3pt}strong{font-weight:650}
 @media print{body{background:white}}
 </style></head><body>
 <article>
 <div class="head"><span>STAT GR5702 &nbsp; / &nbsp; Group 5</span><span>Rehearsal copy</span></div>
 <h1>Who earns an A on the first visit?</h1>
-<p class="tip">Aim for 4 minutes 40 seconds, including handoffs. The names suggest a speaking order. Practice in your own words and point to the marks as you explain them.</p>
+<p class="tip">Target 4 minutes 40 seconds including handoffs. Adapt the suggested speaking order and wording.</p>
 
 <h2>0:00–0:30 &nbsp; Chengshun Tan &nbsp; / &nbsp; 1. Two A’s in the window</h2>
-<p>Imagine walking past these two cafés. They both have an A in the window. One might have earned it on the first visit, the other after a second inspection. As a diner, you can’t tell which. So we asked whether a big chain is more likely than an independent to score in the A range the first time.</p>
-
-<h2>0:30–1:30 &nbsp; Chengshun &nbsp; / &nbsp; 2. Read the dashed line</h2>
-<p>We used NYC Health inspection records from January 2023 through November 2026. Each row in the raw file usually describes a violation. We combined those rows so each routine first visit counts once. One restaurant can appear in multiple cycles.</p>
-<p>We counted locations sharing a name across the city. Blue means at least twenty locations. Orange means just one. The steps show the share of visits scoring at or below each point total. Lower scores are better. At thirteen, the A cutoff, about 78 percent of chain visits qualify, compared with 56 percent for independents. That’s a gap of 22 percentage points. But what if those restaurants serve different food or operate in different neighborhoods?</p>
-
-<h2>1:30–2:45 &nbsp; Mingshen Liu &nbsp; / &nbsp; 3. Compare like with like</h2>
-<p>Look at the middle row. We kept only neighborhoods and cuisines where we could compare both groups. Think coffee shops in the same neighborhood. That leaves about four in ten visits. Just narrowing the sample brings the gap down from 22 to 18 percentage points.</p>
-<p>The bottom row uses the same visits, but now we give the two sides the same mix. In one neighborhood, we had 124 chain coffee and tea visits and 96 independent visits. We used every visit to calculate the two rates, then gave both rates a weight of 96. Using the smaller count limits the influence of groups where one side has very few visits.</p>
-<p>That leaves a gap of about 16 percentage points. Matching on year as well gives a similar answer. We still can’t tell whether ownership caused the difference.</p>
-
-<h2>2:45–3:45 &nbsp; Seyoung Lee &nbsp; / &nbsp; 4. Look for the reversal</h2>
-<p>We kept the same weights and counted whether inspectors found each type of problem. Here, lower is better. About one in four chain visits had a temperature citation, compared with nearly two in five independent visits. One example is holding hot food at too low a temperature.</p>
-<p>Now look at the bottom row. Inspectors flagged facilities and equipment more often at chains. That includes issues with surfaces that don’t touch food. Several problems can show up on one visit, and we only have the total score. We can’t assign a share of the A gap to any one category.</p>
-
-<h2>3:45–4:30 &nbsp; Seyoung &nbsp; / &nbsp; 5. Return to the two cafés</h2>
-<p>Does the average describe every chain? Each dot is a chain with at least fifty visits. Read it left to right. We’re back to citywide rates. Shake Shack reached the A range on about 91 percent of visits, compared with 45 percent at Paris Baguette. Three names fell below the independent average. Chains had an advantage overall, but for those two cafés, I’d still look up the inspection record at each address.</p>
-
-<h2>4:30–4:40 &nbsp; Seyoung &nbsp; / &nbsp; 6. AI use</h2>
-<p>We used Codex for the analysis and slides, ImageGen for the cover, and Claude for review. We’re happy to take questions.</p>
+<p>Both cafés have an A in the window. One might have earned it on the first inspection. The other might have fixed problems before a second visit. As a diner, you can’t tell which. Does a big chain have a better chance of hitting the A range the first time? And what do inspectors find when they visit?</p>
+<h2>0:30–1:20 &nbsp; Chengshun Tan &nbsp; / &nbsp; 2. Read the cutoff</h2>
+<p>We used NYC Health’s inspection records from 2023 through November 2026. Each row usually describes a violation. We combined rows so each first visit counts once. A restaurant can appear in several cycles.</p>
+<p>Blue means at least twenty locations sharing a name. Orange means just one. Each step counts the share of visits scoring that many points or fewer. Lower scores are better.</p>
+<p>Follow the dashed line up from thirteen. About 78 percent of chain visits reached the A range, compared with 56 percent for independents. That’s a 22 percentage point lead. But are we comparing the same kinds of restaurants?</p>
+<h2>1:20–2:30 &nbsp; Mingshen Liu &nbsp; / &nbsp; 3. Compare coffee shops in the same neighborhood</h2>
+<p>Look at Midtown and Midtown South. Here we could compare chains and independents in 23 cuisines. In gray areas we couldn’t make a single comparison. Across the city, just four in ten visits had a counterpart. Keeping those visits alone brings the gap down to 18 points.</p>
+<p>For coffee and tea in that Midtown area, we had 124 chain visits and 96 independent visits. We used all of them to calculate each rate. Then we gave both rates the smaller count, 96, as their weight. That limits the influence of comparisons where one side has very few visits.</p>
+<p>The lead is about 16 percentage points. When we resampled businesses, the middle 95 percent of gaps ran from about 10 to 20 points. Does that advantage hold for every cuisine?</p>
+<h2>2:30–3:25 &nbsp; Mingshen Liu &nbsp; / &nbsp; 4. Compare pizza with bakeries</h2>
+<p>Start with pizza. The blue bar shows that chains led by 22 percentage points. In the grid, blue means a higher share of visits without that citation. Look at the deep blue tile for temperature. Chain pizzerias were much less likely to get that citation.</p>
+<p>At the bottom, the colors flip. The bakery chains trailed by 17 points in A-range scores and had more temperature citations. Paris Baguette supplied most of the chain visits in that row, so we shouldn’t generalize to every bakery.</p>
+<p>Across all cuisines, chains had more facility citations but fewer temperature citations. Temperature showed the biggest gap. How closely does it track the score?</p>
+<h2>3:25–4:30 &nbsp; Seyoung Lee &nbsp; / &nbsp; 5. Read the mosaic and return to the cafés</h2>
+<p>A temperature citation can mean that a restaurant kept hot food too cool. Compare the widths of the two cited columns. Inspectors flagged about a quarter of chain visits and nearly two in five independent visits.</p>
+<p>Now compare the dark sections. With a citation, 49 percent at chains and 38 percent at independents reached the A range. Without a citation, those numbers jump to 86 and 77 percent. Chains still lead by almost ten points.</p>
+<p>Several violations can occur together, and we only see the total score. We can’t assign points to temperature or say that chain ownership caused the gap. Back at those cafés, I’d use the chain average as a clue and check each location’s inspection record.</p>
+<h2>4:30–4:40 &nbsp; Seyoung Lee &nbsp; / &nbsp; 6. AI use</h2>
+<p>We used Codex for the analysis and slides, Claude for review and ImageGen for the cover. We welcome your questions.</p>
 <footer><span>Leave slide 6 on screen for questions.</span><span>1 / 2</span></footer>
 </article>
 <article class="q">
 <div class="head"><span>STAT GR5702 &nbsp; / &nbsp; Group 5</span><span>All three presenters</span></div>
 <h1>Questions to practice together</h1>
 <p class="tip">Cover a label on each graph and explain the numerator, denominator and comparison.</p>
-<h2>Why use the first visit of each cycle?</h2>
-<p>Restaurants can correct problems before reinspection. An A can follow either visit. We count each cycle’s initial score of 0 to 13 as an A-range result.</p>
-<h2>What does each step in the first graph mean?</h2>
-<p>Each step shows the share scoring at or below that value. At 13, that’s 5,441 of 6,948 versus 16,656 of 29,559. The denominators include scores above 50, where the chart ends.</p>
-<h2>Why do our numbers differ from the proposal and dashboard?</h2>
-<p>We kept the proposal’s November 20 snapshot, started in 2023 and merged name variants. The dashboard uses a different export and a five-location cutoff. That cutoff gives an 11.1-point matched gap in our data. Shared names can group unrelated owners.</p>
+<h2>What is a first visit? Why use a cumulative graph?</h2>
+<p>The first routine visit in each cycle comes before any reinspection. A site can appear in multiple cycles. At score 13 the curves count 5,441 of 6,948 chain visits and 16,656 of 29,559 independent visits. Scores above 50 stay in the denominators. Each jump shows the share of visits at that score.</p>
+<h2>Why do the proposal, the dashboard and these slides differ?</h2>
+<p>We restricted the proposal’s snapshot to 2023 onward and merged name variants. A name at 20 or more NYC sites counts as a chain. One site counts as independent. Shared names can group different owners. The dashboard uses a separate export and five sites. Using five in this snapshot gives an 11.1-point matched gap.</p>
 <h2>Where did the other visits go?</h2>
-<p>There were 46,947 initial visits, including 45,561 from 2023 on. We excluded 9,054 visits to names with 2–19 locations. Of the remaining 36,507 visits, 758 lacked a neighborhood and 21,224 had no counterpart of the other type in the same cuisine and neighborhood. That leaves 4,004 chain and 10,521 independent visits for matching.</p>
-<h2>Why use two dots per row? Why does 77.3 minus 61.4 look like 15.9?</h2>
-<p>The dot positions give both rates, and the connecting line shows the size of the difference. We subtract before rounding. The underlying rates are 77.258% and 61.447%, a difference of 15.811 percentage points. On slide 4, a negative gap means a smaller share of chain visits had that issue.</p>
-<h2>How do you reconstruct a matched rate?</h2>
-<p>In neighborhood MN17, coffee and tea had 110 / 124 chain visits and 76 / 96 independent visits in range. Each share gets 96 / 2,729 of the final weight. Apply that rule in all 678 combinations and add the weighted shares on each side. We match groups of visits, without pairing individual restaurants.</p>
-<h2>What happens if small groups or frequent inspections distort the result?</h2>
-<p>The gap is 15.4 points with at least five visits per side, 19.4 with only the latest visit per site, and 12.9 without Dunkin’ and Starbucks. Matching by year gives 15.4 points. Using chain or independent visit counts as weights gives 16.2 or 17.8 points.</p>
-<h2>How much does the gap vary if we resample restaurants?</h2>
-<p>In 2,000 resamples, the middle 95% of matched gaps ran from 9.6 to 20.3 percentage points. We drew whole chains and independent locations with replacement, kept their visits together and recalculated the weights each time. This checks sensitivity to the restaurants in the data. It cannot fix errors in the names or prove causation.</p>
-<h2>What counts as a temperature or facility citation?</h2>
-<p>Hot holding (02B) appears in 7.3% of matched chain visits and 18.7% of independent visits. Surfaces or equipment without food contact (10F) appear in 63.9% and 50.8%. A visit with two temperature codes counts once for temperature.</p>
-<h2>Why show only 32 names? Does a higher dot mean better performance?</h2>
-<p>The 50-visit minimum avoids tiny samples. Only horizontal position shows the rate. Shake Shack had 78 of 86 in range and Paris Baguette had 38 of 84. Cuisine and location still matter.</p>
-<footer><span><a href="https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page">NYC grading rules</a> &nbsp; / &nbsp; <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j">Source data</a></span><span>2 / 2</span></footer>
+<p>Of 46,947 initial visits, 45,561 were in the period. We excluded 9,054 at names with 2–19 sites. Of 36,507 left, 758 lacked a neighborhood and 21,224 lacked the other group in the same cuisine and neighborhood. That leaves 4,004 chain visits and 10,521 independent visits for matching.</p>
+<h2>What does a dark area on the map mean?</h2>
+<p>At least six cuisines had both groups there. Each of the 678 comparisons is one cuisine in one area. We joined the four-character codes to 195 areas defined in 2010. In 164 areas at least one cuisine qualified. Gray means no comparison. We avoided local A-rate estimates because many areas had very few visits on one side.</p>
+<h2>How do you reconstruct the 15.8-point gap?</h2>
+<p>Pooling the matched visits gives 3,110 / 4,004 versus 6,260 / 10,521, an 18.2-point gap. For coffee and tea in MN17, the two rates are 110 / 124 and 76 / 96. Each gets 96 / 2,729 of the total weight. Repeat across all 678 cells. Subtract before rounding, so 77.258% minus 61.447% gives 15.811 percentage points.</p>
+<h2>What happens if the sample or weights change?</h2>
+<p>We sampled whole chain names and independent sites with replacement, kept all their visits together and recomputed the weights. The middle 95% of 2,000 gaps ran from 9.6 to 20.3 points. Requiring five visits on each side gives 15.4 points. Keeping the latest visit per site gives 19.4. Weighting by chain or independent counts gives 16.2 or 17.8.</p>
+<h2>Why these 12 cuisines? What does blue mean?</h2>
+<p>We ranked cuisines by their total weight before looking at outcomes. The top 12 supply 2,513 of 2,729. Blue means a higher chain share in the A range on the left and a higher share free of each citation on the right. The heatmap uses one scale centered at zero. The complete table is in cuisine_rates.csv.</p>
+<h2>Does the bakery result describe a particular brand?</h2>
+<p>Paris Baguette supplied 64 of 84 chain visits in the matched bakery and dessert category. The row compares all matched bakeries. As a separate check, Golden Krust scored in range on 46 of 100 visits citywide. In the matched Caribbean comparison it supplied all 88 chain visits and led 48.5% to 42.3%. The comparison group matters.</p>
+<h2>Why use a mosaic, and how can I check it?</h2>
+<p>Width gives the share with or without a temperature citation. Dark height gives the A-range share within that column. Multiply 24.85% by 49.34% to get the 12.26% of weighted chain visits with both outcomes. Add 65.00% in range without a citation to recover 77.26%. The widths sum to 100% in each panel.</p>
+<h2>Can the temperature gap explain the score gap?</h2>
+<p>Temperature includes cooking, holding and cooling. Hot holding (02B) appears on 7.3% of weighted chain visits and 18.7% of independent visits. Facilities go the other way, including non-food-contact surfaces (10F). A visit can have both. We have a total score and cannot assign the difference to individual violations or ownership.</p>
+<footer><span><a href="https://github.com/seyounglee2001/nyc_restaurant_health_tracker/tree/main/presentation/supporting_work">Code and data</a> &nbsp; / &nbsp; <a href="https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page">Grading</a> &nbsp; / &nbsp; <a href="https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/NYC_Neighborhood_Tabulation_Areas_2010/FeatureServer/0">Map source</a></span><span>2 / 2</span></footer>
 </article></body></html>

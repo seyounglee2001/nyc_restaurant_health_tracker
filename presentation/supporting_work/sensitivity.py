@@ -1,4 +1,4 @@
-"""Optional resampling check for the discussion. Run with python3 sensitivity.py."""
+"""Reproduce the resampling check on slide 3. Run with python3 sensitivity.py."""
 from collections import defaultdict
 import json
 import random

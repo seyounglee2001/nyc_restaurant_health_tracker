@@ -1,0 +1,120 @@
+cuisine,brand,visits
+American,BURGERKING,16
+American,CHICKFILA,8
+American,CHIPOTLE,2
+American,CHOPT,3
+American,CROWNFRIEDCHICKEN,5
+American,DUNKIN,118
+American,IHOP,6
+American,JOETHEJUICE,5
+American,KENNEDYFRIEDCHICKEN,10
+American,KFC,6
+American,LEPAINQUOTIDIEN,5
+American,MAMAN,7
+American,MCDONALDS,52
+American,PARISBAGUETTE,3
+American,POPEYES,20
+American,PRETAMANGER,12
+American,SHAKESHACK,10
+American,STARBUCKS,7
+American,SUBWAY,8
+American,TACOBELL,3
+American,WENDYS,35
+American,WINGSTOP,5
+American,WONDER,8
+Asian/Asian Fusion,KUNGFUTEA,3
+Asian/Asian Fusion,XIANFAMOUSFOODS,7
+Bakery Products/Desserts,CARVEL,2
+Bakery Products/Desserts,LEPAINQUOTIDIEN,18
+Bakery Products/Desserts,PARISBAGUETTE,64
+Caribbean,GOLDENKRUST,88
+Chicken,CHICKFILA,22
+Chicken,CROWNFRIEDCHICKEN,46
+Chicken,DUNKIN,4
+Chicken,KENNEDYFRIEDCHICKEN,78
+Chicken,KFC,60
+Chicken,POPEYES,227
+Chicken,WINGSTOP,43
+Chinese,KUNGFUTEA,1
+Chinese,XIANFAMOUSFOODS,15
+Coffee/Tea,BLANKSTREET,77
+Coffee/Tea,DUNKIN,136
+Coffee/Tea,GONGCHA,36
+Coffee/Tea,JOETHEJUICE,13
+Coffee/Tea,KUNGFUTEA,36
+Coffee/Tea,LEPAINQUOTIDIEN,6
+Coffee/Tea,LUCKINCOFFEE,1
+Coffee/Tea,MAMAN,9
+Coffee/Tea,PARISBAGUETTE,2
+Coffee/Tea,PRETAMANGER,2
+Coffee/Tea,STARBUCKS,656
+Continental,LEPAINQUOTIDIEN,3
+Continental,PRETAMANGER,2
+Donuts,DUNKIN,191
+French,LEPAINQUOTIDIEN,21
+French,MAMAN,30
+French,PARISBAGUETTE,4
+Frozen Desserts,CARVEL,47
+Frozen Desserts,PLAYABOWLS,3
+Frozen Desserts,VANLEEUWENICECREAM,41
+Hamburgers,7THSTREETBURGER,23
+Hamburgers,BURGERKING,45
+Hamburgers,MCDONALDS,130
+Hamburgers,SHAKESHACK,44
+Hamburgers,WENDYS,16
+Hamburgers,WHITECASTLE,19
+Hotdogs,SHAKESHACK,1
+Hotdogs/Pretzels,CARVEL,1
+Japanese,TERIYAKIONE,21
+Jewish/Kosher,DUNKIN,6
+Jewish/Kosher,PLAYABOWLS,4
+"Juice, Smoothies, Fruit Salads",BAYABAR,34
+"Juice, Smoothies, Fruit Salads",EARTHBAR,1
+"Juice, Smoothies, Fruit Salads",GONGCHA,10
+"Juice, Smoothies, Fruit Salads",JOETHEJUICE,41
+"Juice, Smoothies, Fruit Salads",KUNGFUTEA,2
+"Juice, Smoothies, Fruit Salads",PLAYABOWLS,27
+Mediterranean,NAYA,6
+Mexican,CHIPOTLE,38
+Mexican,TACOBELL,31
+Middle Eastern,NAYA,21
+New French,MAMAN,2
+Other,CHOPT,2
+Other,DUNKIN,4
+Other,JOETHEJUICE,1
+Other,KENNEDYFRIEDCHICKEN,2
+Other,KUNGFUTEA,1
+Other,PRETAMANGER,1
+Other,SUBWAY,2
+Other,TACOBELL,2
+Other,WENDYS,1
+Other,WONDER,1
+Pancakes/Waffles,IHOP,1
+Pizza,CROWNFRIEDCHICKEN,3
+Pizza,DOMINOS,223
+Pizza,DUNKIN,4
+Pizza,LITTLECAESARS,51
+Pizza,PAPAJOHNS,134
+Pizza,PIZZAHUT,36
+Salads,CHOPT,27
+Salads,JUSTSALAD,27
+Salads,SWEETGREEN,40
+Sandwiches,CHICKFILA,3
+Sandwiches,LEPAINQUOTIDIEN,3
+Sandwiches,MCDONALDS,3
+Sandwiches,PARISBAGUETTE,2
+Sandwiches,PRETAMANGER,9
+Sandwiches,SHAKESHACK,3
+Sandwiches,SUBWAY,258
+Sandwiches,WENDYS,6
+Sandwiches/Salads/Mixed Buffet,CHIPOTLE,3
+Sandwiches/Salads/Mixed Buffet,JOETHEJUICE,3
+Sandwiches/Salads/Mixed Buffet,LEPAINQUOTIDIEN,7
+Sandwiches/Salads/Mixed Buffet,PRETAMANGER,20
+Sandwiches/Salads/Mixed Buffet,SUBWAY,6
+Soups/Salads/Sandwiches,JUSTSALAD,5
+Soups/Salads/Sandwiches,PRETAMANGER,9
+Soups/Salads/Sandwiches,SWEETGREEN,1
+Tex-Mex,CHIPOTLE,152
+Tex-Mex,KFC,3
+Tex-Mex,TACOBELL,74

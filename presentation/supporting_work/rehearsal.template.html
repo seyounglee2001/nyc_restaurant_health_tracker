@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Group 5 rehearsal and questions</title>
+<style>
+@page{size:letter;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#ebeff4;font:10.4pt/1.24 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12243f}
+article{position:relative;margin:0 auto;padding:30pt 38pt 34pt;width:8.5in;height:11in;break-after:page;background:white}
+article:last-child{break-after:auto}
+.head,footer{font-size:10.4pt;color:#455a73;display:flex;justify-content:space-between}
+h1{font-size:25pt;letter-spacing:-.7pt;margin:8pt 0 2pt}h2{font-size:12pt;line-height:1.2;margin:8pt 0 3pt;color:#1345ad}p{margin:0 0 3pt}p.tip{color:#475a72;margin-bottom:10pt}
+footer{position:absolute;left:38pt;right:38pt;bottom:20pt}a{color:inherit}b{font-weight:650}
+.q{font-size:10.25pt;line-height:1.24}.q h2{margin-top:7pt;font-size:11.5pt}.q p{margin-bottom:3pt}strong{font-weight:650}
+@media print{body{background:white}}
+</style></head><body>
+<article>
+<div class="head"><span>STAT GR5702 &nbsp; / &nbsp; Group 5</span><span>Rehearsal copy</span></div>
+<h1>Who earns an A on the first visit?</h1>
+<p class="tip">Target 4 minutes 40 seconds including handoffs. Adapt the suggested speaking order and wording.</p>
+
+@@TALK@@
+<footer><span>Leave slide 6 on screen for questions.</span><span>1 / 2</span></footer>
+</article>
+<article class="q">
+<div class="head"><span>STAT GR5702 &nbsp; / &nbsp; Group 5</span><span>All three presenters</span></div>
+<h1>Questions to practice together</h1>
+<p class="tip">Cover a label on each graph and explain the numerator, denominator and comparison.</p>
+<h2>What is a first visit? Why use a cumulative graph?</h2>
+<p>The first routine visit in each cycle comes before any reinspection. A site can appear in multiple cycles. At score 13 the curves count 5,441 of 6,948 chain visits and 16,656 of 29,559 independent visits. Scores above 50 stay in the denominators. Each jump shows the share of visits at that score.</p>
+<h2>Why do the proposal, the dashboard and these slides differ?</h2>
+<p>We restricted the proposal’s snapshot to 2023 onward and merged name variants. A name at 20 or more NYC sites counts as a chain. One site counts as independent. Shared names can group different owners. The dashboard uses a separate export and five sites. Using five in this snapshot gives an 11.1-point matched gap.</p>
+<h2>Where did the other visits go?</h2>
+<p>Of 46,947 initial visits, 45,561 were in the period. We excluded 9,054 at names with 2–19 sites. Of 36,507 left, 758 lacked a neighborhood and 21,224 lacked the other group in the same cuisine and neighborhood. That leaves 4,004 chain visits and 10,521 independent visits for matching.</p>
+<h2>What does a dark area on the map mean?</h2>
+<p>At least six cuisines had both groups there. Each of the 678 comparisons is one cuisine in one area. We joined the four-character codes to 195 areas defined in 2010. In 164 areas at least one cuisine qualified. Gray means no comparison. We avoided local A-rate estimates because many areas had very few visits on one side.</p>
+<h2>How do you reconstruct the 15.8-point gap?</h2>
+<p>Pooling the matched visits gives 3,110 / 4,004 versus 6,260 / 10,521, an 18.2-point gap. For coffee and tea in MN17, the two rates are 110 / 124 and 76 / 96. Each gets 96 / 2,729 of the total weight. Repeat across all 678 cells. Subtract before rounding, so 77.258% minus 61.447% gives 15.811 percentage points.</p>
+<h2>What happens if the sample or weights change?</h2>
+<p>We sampled whole chain names and independent sites with replacement, kept all their visits together and recomputed the weights. The middle 95% of 2,000 gaps ran from 9.6 to 20.3 points. Requiring five visits on each side gives 15.4 points. Keeping the latest visit per site gives 19.4. Weighting by chain or independent counts gives 16.2 or 17.8.</p>
+<h2>Why these 12 cuisines? What does blue mean?</h2>
+<p>We ranked cuisines by their total weight before looking at outcomes. The top 12 supply 2,513 of 2,729. Blue means a higher chain share in the A range on the left and a higher share free of each citation on the right. The heatmap uses one scale centered at zero. The complete table is in cuisine_rates.csv.</p>
+<h2>Does the bakery result describe a particular brand?</h2>
+<p>Paris Baguette supplied 64 of 84 chain visits in the matched bakery and dessert category. The row compares all matched bakeries. As a separate check, Golden Krust scored in range on 46 of 100 visits citywide. In the matched Caribbean comparison it supplied all 88 chain visits and led 48.5% to 42.3%. The comparison group matters.</p>
+<h2>Why use a mosaic, and how can I check it?</h2>
+<p>Width gives the share with or without a temperature citation. Dark height gives the A-range share within that column. Multiply 24.85% by 49.34% to get the 12.26% of weighted chain visits with both outcomes. Add 65.00% in range without a citation to recover 77.26%. The widths sum to 100% in each panel.</p>
+<h2>Can the temperature gap explain the score gap?</h2>
+<p>Temperature includes cooking, holding and cooling. Hot holding (02B) appears on 7.3% of weighted chain visits and 18.7% of independent visits. Facilities go the other way, including non-food-contact surfaces (10F). A visit can have both. We have a total score and cannot assign the difference to individual violations or ownership.</p>
+<footer><span><a href="https://github.com/seyounglee2001/nyc_restaurant_health_tracker/tree/main/presentation/supporting_work">Code and data</a> &nbsp; / &nbsp; <a href="https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page">Grading</a> &nbsp; / &nbsp; <a href="https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/NYC_Neighborhood_Tabulation_Areas_2010/FeatureServer/0">Map source</a></span><span>2 / 2</span></footer>
+</article></body></html>

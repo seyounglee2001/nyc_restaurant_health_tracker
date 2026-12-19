@@ -1,0 +1,196 @@
+"NTACode","NTAName","n"
+"QN52","East Flushing",1
+"BK44","Madison",1
+"QN44","Glen Oaks-Floral Park-New Hyde Park",1
+"QN62","Queensboro Hill",0
+"SI11","Charleston-Richmond Valley-Tottenville",4
+"QN41","Fresh Meadows-Utopia",3
+"SI28","Port Richmond",0
+"BX06","Belmont",3
+"BK21","Seagate-Coney Island",0
+"BK34","Sunset Park East",5
+"QN22","Flushing",8
+"QN51","Murray Hill",5
+"QN02","Springfield Gardens North",1
+"QN76","Baisley Park",1
+"MN40","Upper East Side-Carnegie Hill",8
+"SI99","park-cemetery-etc-Staten Island",0
+"QN71","Old Astoria",1
+"QN56","Ozone Park",2
+"QN57","Lindenwood-Howard Beach",3
+"MN14","Lincoln Square",6
+"BK19","Brighton Beach",2
+"MN15","Clinton",10
+"SI48","Arden Heights",0
+"BK35","Stuyvesant Heights",3
+"QN47","Ft. Totten-Bay Terrace-Clearview",2
+"MN06","Manhattanville",1
+"BK96","Rugby-Remsen Village",2
+"BX62","Woodlawn-Wakefield",4
+"BX55","Soundview-Bruckner",3
+"MN24","SoHo-TriBeCa-Civic Center-Little Italy",11
+"BX30","Kingsbridge Heights",1
+"QN03","Springfield Gardens South-Brookville",1
+"MN09","Morningside Heights",6
+"MN12","Upper West Side",12
+"BX28","Van Cortlandt Village",2
+"BX05","Bedford Park-Fordham North",5
+"BX40","Fordham South",0
+"MN03","Central Harlem North-Polo Grounds",4
+"BX98","Rikers Island",0
+"QN50","Elmhurst-Maspeth",1
+"BK45","Georgetown-Marine Park-Bergen Beach-Mill Basin",4
+"QN12","Hammels-Arverne-Edgemere",2
+"QN15","Far Rockaway-Bayswater",2
+"BK90","East Williamsburg",4
+"QN05","Rosedale",2
+"MN50","Stuyvesant Town-Cooper Village",0
+"QN46","Bayside-Bayside Hills",7
+"QN48","Auburndale",3
+"BK76","Greenpoint",5
+"MN11","Central Harlem South",5
+"BX31","Allerton-Pelham Gardens",1
+"SI07","Westerleigh",4
+"BX07","Bronxdale",2
+"SI12","Mariner's Harbor-Arlington-Port Ivory-Graniteville",2
+"BX26","Highbridge",3
+"MN04","Hamilton Heights",3
+"BK43","Midwood",1
+"BK31","Bay Ridge",7
+"QN10","Breezy Point-Belle Harbor-Rockaway Park-Broad Channel",0
+"BK32","Sunset Park West",5
+"MN32","Yorkville",5
+"MN33","East Harlem South",6
+"QN54","Richmond Hill",4
+"QN60","Kew Gardens",1
+"SI22","West New Brighton-New Brighton-St. George",1
+"SI35","New Brighton-Silver Lake",3
+"BK69","Clinton Hill",1
+"BK27","Bath Beach",1
+"BK28","Bensonhurst West",7
+"QN37","Kew Gardens Hills",0
+"QN38","Pomonok-Flushing Heights-Hillcrest",2
+"BK25","Homecrest",4
+"BK29","Bensonhurst East",3
+"BK64","Prospect Heights",4
+"BK63","Crown Heights South",3
+"MN34","East Harlem North",8
+"BK78","Bushwick South",5
+"BK79","Ocean Hill",3
+"SI45","New Dorp-Midland Beach",4
+"BK33","Carroll Gardens-Columbia Street-Red Hook",3
+"QN06","Jamaica Estates-Holliswood",2
+"MN21","Gramercy",4
+"BK09","Brooklyn Heights-Cobble Hill",2
+"BK38","DUMBO-Vinegar Hill-Downtown Brooklyn-Boerum Hill",11
+"BK37","Park Slope-Gowanus",10
+"BK68","Fort Greene",3
+"BK61","Crown Heights North",4
+"BK75","Bedford",5
+"BK72","Williamsburg",0
+"BK73","North Side-South Side",8
+"BK77","Bushwick North",5
+"BK93","Starrett City",0
+"QN28","Jackson Heights",10
+"QN63","Woodside",6
+"BX41","Mount Hope",2
+"BX10","Pelham Bay-Country Club-City Island",2
+"BK82","East New York",6
+"BK81","Brownsville",3
+"BK85","East New York (Pennsylvania Ave)",0
+"BK30","Dyker Heights",1
+"QN42","Oakland Gardens",1
+"QN35","Briarwood-Jamaica Hills",1
+"SI32","Rossville-Woodrow",0
+"MN25","Battery Park City-Lower Manhattan",10
+"BX01","Claremont-Bathgate",4
+"BX14","East Concourse-Concourse Village",2
+"BK60","Prospect Lefferts Gardens-Wingate",5
+"SI01","Annadale-Huguenot-Prince's Bay-Eltingville",2
+"BX37","Van Nest-Morris Park-Westchester Square",3
+"BX49","Pelham Parkway",2
+"BX43","Norwood",7
+"QN01","South Jamaica",1
+"QN61","Jamaica",6
+"BX35","Morrisania-Melrose",1
+"BX59","Westchester-Unionport",2
+"QN30","Maspeth",2
+"QN23","College Point",0
+"QN18","Rego Park",4
+"QN21","Middle Village",2
+"BX09","Soundview-Castle Hill-Clason Point-Harding Park",2
+"MN31","Lenox Hill-Roosevelt Island",5
+"QN31","Hunters Point-Sunnyside-West Maspeth",13
+"MN22","East Village",9
+"MN99","park-cemetery-etc-Manhattan",0
+"MN35","Washington Heights North",4
+"MN36","Washington Heights South",6
+"BK83","Cypress Hills-City Line",3
+"QN53","Woodhaven",4
+"QN33","Cambria Heights",1
+"BK46","Ocean Parkway South",0
+"QN19","Glendale",2
+"QN20","Ridgewood",5
+"BX08","West Farms-Bronx River",0
+"BX46","Parkchester",1
+"MN27","Chinatown",8
+"MN28","Lower East Side",3
+"QN26","North Corona",3
+"QN27","East Elmhurst",0
+"BK50","Canarsie",3
+"BK58","Flatlands",3
+"BX36","University Heights-Morris Heights",2
+"BX63","West Concourse",5
+"BK88","Borough Park",0
+"QN17","Forest Hills",8
+"BK41","Kensington-Ocean Parkway",0
+"BK42","Flatbush",8
+"BK40","Windsor Terrace",0
+"BK23","West Brighton",1
+"BK26","Gravesend",2
+"QN72","Steinway",6
+"BX22","North Riverdale-Fieldston-Riverdale",1
+"MN17","Midtown-Midtown South",23
+"BX52","Schuylerville-Throgs Neck-Edgewater Park",3
+"QN49","Whitestone",2
+"BX75","Crotona Park East",1
+"BX27","Hunts Point",4
+"BX39","Mott Haven-Port Morris",3
+"BX17","East Tremont",2
+"BX33","Longwood",1
+"BX34","Melrose South-Mott Haven North",4
+"BX29","Spuyten Duyvil-Kingsbridge",7
+"MN01","Marble Hill-Inwood",4
+"BX03","Eastchester-Edenwald-Baychester",4
+"BX13","Co-op City",7
+"SI25","Oakwood-Oakwood Beach",0
+"SI54","Great Kills",4
+"BK17","Sheepshead Bay-Gerritsen Beach-Manhattan Beach",3
+"BK99","park-cemetery-etc-Brooklyn",0
+"SI08","Grymes Hill-Clifton-Fox Hills",0
+"SI37","Stapleton-Rosebank",3
+"QN45","Douglas Manor-Douglaston-Little Neck",2
+"QN99","park-cemetery-etc-Queens",0
+"QN68","Queensbridge-Ravenswood-Long Island City",5
+"QN70","Astoria",8
+"MN13","Hudson Yards-Chelsea-Flatiron-Union Square",18
+"MN23","West Village",14
+"QN07","Hollis",2
+"SI14","Grasmere-Arrochar-Ft. Wadsworth",1
+"SI36","Old Town-Dongan Hills-South Beach",0
+"QN08","St. Albans",2
+"QN66","Laurelton",1
+"QN55","South Ozone Park",4
+"QN98","Airport",0
+"QN25","Corona",0
+"QN29","Elmhurst",7
+"BK91","East Flatbush-Farragut",3
+"BK95","Erasmus",3
+"SI05","New Springville-Bloomfield-Travis",4
+"SI24","Todt Hill-Emerson Hill-Heartland Village-Lighthouse Hill",0
+"MN19","Turtle Bay-East Midtown",13
+"MN20","Murray Hill-Kips Bay",7
+"BX44","Williamsbridge-Olinville",3
+"BX99","park-cemetery-etc-Bronx",0
+"QN34","Queens Village",3
+"QN43","Bellerose",3

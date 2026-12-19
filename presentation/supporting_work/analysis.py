@@ -1,7 +1,6 @@
-"""Rebuild the chart data and the offline deck with Python 3.9+."""
+"""Prepare visit counts for the four R graphs. Run with Python 3.9+."""
 from collections import Counter, defaultdict
 from pathlib import Path
-import base64
 import csv
 import gzip
 import json
@@ -30,7 +29,7 @@ codes = {
 }
 category = {code: label for label, values in codes.items() for code in values.split()}
 assert len(category) == sum(len(values.split()) for values in codes.values())
-metrics = ["A", *codes, "02B", "02G", "10F"]
+metrics = ["A", *codes, "02B", "02G", "10F", "A_with_temperature"]
 
 
 def project_file(raw_path):
@@ -84,6 +83,9 @@ def read_visits():
                 v["flags"].update([category[code], code])
             else:
                 assert int(score) == 0
+    for v in visits.values():
+        if {"A", "Food temperature"} <= v["flags"]:
+            v["flags"].add("A_with_temperature")
     info = dict(rows=n, sites=len(places), initial=len(all_initial), in_period=len(visits))
     return places, list(visits.values()), info
 
@@ -141,7 +143,7 @@ def compare(visits, keys, minimum=1, save=False):
         for g in ("chain", "independent"):
             header += [g+"_"+m for m in ["visits", *metrics]]
         with open(here/"matched_counts.csv", "w", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerows([header, *rows])
+            csv.writer(f, lineterminator="\n").writerows([header, *rows])
     rates = {m: [100*group[m]/total_weight for group in weighted] for m in metrics}
     return dict(cells=len(rows), counts=counts, weight=total_weight, rates=rates,
                 passed=in_range, unweighted=[100*a/n for a, n in zip(in_range, counts)])
@@ -157,6 +159,15 @@ def analyze():
                 excluded_size=len(visits)-len(data))
     keys = ["nta", "cuisine"]
     match = compare(data, keys, save=True)
+    # These are unweighted counts. Keep brand names only for matched chain visits.
+    shared = {(v["nta"], v["cuisine"]) for v in singles if v["nta"] and v["cuisine"]}
+    counts = Counter((v["cuisine"], v["name"]) for v in chains
+                     if (v["nta"], v["cuisine"]) in shared)
+    with open(here/"brands_by_cuisine.csv", "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["cuisine", "brand", "visits"])
+        writer.writerows((key[0], key[1], n) for key, n in sorted(counts.items()))
+    assert sum(counts.values()) == match["counts"][0]
     latest = {v["site"]: v for v in sorted(data, key=lambda v: v["date"])}
     checks = {
         "same_year": compare(data, keys+["year"]),
@@ -166,6 +177,14 @@ def analyze():
         "no_aliases": compare(classify(places, visits, merge=False), keys),
         "five_locations": compare(classify(places, visits, cutoff=5), keys)
     }
+    # Retain integer scores, including the upper tail, for both distribution plots.
+    frequencies = Counter((v["name"] if not v["group"] else "Independent", v["score"])
+                          for v in data)
+    with open(here/"scores.csv", "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["name", "score", "visits"])
+        writer.writerows((name, score, n) for (name, score), n in sorted(frequencies.items()))
+
     brands = defaultdict(list)
     for v in chains:
         brands[v["name"]].append(v)
@@ -188,11 +207,6 @@ if __name__ == "__main__":
     results = analyze()
     payload = json.dumps(results, indent=2, ensure_ascii=False)
     (here/"results.json").write_text(payload, encoding="utf-8")
-    template = here/"slides.template.html"
-    if template.exists():
-        cover = base64.b64encode((here/"storefronts.png").read_bytes()).decode()
-        html = template.read_text(encoding="utf-8").replace("@@DATA@@", payload).replace("@@ART@@", cover)
-        (here.parent/"NYC_inspections.html").write_text(html, encoding="utf-8")
     print(results["info"])
     print("Citywide", [r["pct"] for r in results["city"]])
     print("Matched", results["matched"])

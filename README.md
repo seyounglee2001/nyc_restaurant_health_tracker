@@ -4,6 +4,25 @@ An interactive D3.js dashboard of NYC restaurant health inspections, 2022 onward
 
 **[View the live dashboard](https://seyounglee2001.github.io/nyc_restaurant_health_tracker/)**
 
+## Group 5 presentation
+
+[PowerPoint with speaker notes](presentation/NYC_inspections.pptx) · [PDF slides](presentation/NYC_inspections.pdf) · [Offline HTML](presentation/NYC_inspections.html) · [Rehearsal and Q&A](presentation/rehearsal.pdf) · [Proposal](project_proposal.pdf)
+
+The slides compare restaurant names at 20 or more NYC locations with names at just one. The dashboard below uses five locations and a separate export. The presentation uses the November 20, 2026 inspection snapshot and 2010 neighborhood codes.
+
+| Slide | R code | Graph |
+| --- | --- | --- |
+| 2 | [Cumulative scores](presentation/supporting_work/graphs/02_scores.R) | [First-visit scores and the A cutoff](presentation/supporting_work/figures/02_scores.png) |
+| 3 | [Neighborhood map and gap calculation](presentation/supporting_work/graphs/03_neighborhoods.R) | [Coverage and matching](presentation/supporting_work/figures/03_neighborhoods.png) |
+| 4 | [Cuisine bars and citation heatmap](presentation/supporting_work/graphs/04_cuisines.R) | [Differences by cuisine and violation](presentation/supporting_work/figures/04_cuisines.png) |
+| 5 | [Temperature mosaic](presentation/supporting_work/graphs/05_temperature.R) | [Citations and A-range scores](presentation/supporting_work/figures/05_temperature.png) |
+
+[Reproduction instructions and cleaning notes](presentation/supporting_work/README.md) · [Python analysis](presentation/supporting_work/analysis.py) · [Download all supporting work](presentation/supporting_work.zip)
+
+After installing the [R packages](presentation/supporting_work/README.md#reproduce-the-graphs), run `python3 presentation/supporting_work/build.py`. The downloaded HTML works offline. Use the arrow keys to navigate, **C** for the current graph’s R code and **N** for speaker notes.
+
+## Dashboard
+
 **Tab 1 · Neighborhood map**
 - **Filters:** play through time quarter by quarter, choose a quarter on the slider, a borough (the map zooms to it), all / independent / chain restaurants, a cuisine, and the period: one quarter, 12 months or all years. Turn the restaurant dots and the neighborhood circles on or off, or clear all filters.
 - **Headline numbers:** inspections, average first-visit score, and the best and worst neighborhoods for the current filters and period.
